@@ -15,7 +15,7 @@ screenGui.ResetOnSpawn = false
 screenGui.Parent = playerGui
 
 local panel = Instance.new("Frame")
-panel.Size = UDim2.fromOffset(340, 110)
+panel.Size = UDim2.fromOffset(360, 140)
 panel.Position = UDim2.fromOffset(16, 16)
 panel.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
 panel.BackgroundTransparency = 0.2
@@ -58,8 +58,19 @@ statusLabel.TextColor3 = Color3.fromRGB(94, 255, 120)
 statusLabel.Text = "Checkpoint: 0"
 statusLabel.Parent = panel
 
+local roleLabel = Instance.new("TextLabel")
+roleLabel.Size = UDim2.new(1, -20, 0, 22)
+roleLabel.Position = UDim2.fromOffset(10, 92)
+roleLabel.BackgroundTransparency = 1
+roleLabel.TextXAlignment = Enum.TextXAlignment.Left
+roleLabel.Font = Enum.Font.GothamBold
+roleLabel.TextSize = 15
+roleLabel.TextColor3 = Color3.fromRGB(255, 215, 120)
+roleLabel.Text = "Role: Runner"
+roleLabel.Parent = panel
+
 local flashLabel = Instance.new("TextLabel")
-flashLabel.Size = UDim2.fromOffset(500, 80)
+flashLabel.Size = UDim2.fromOffset(560, 80)
 flashLabel.AnchorPoint = Vector2.new(0.5, 0)
 flashLabel.Position = UDim2.fromScale(0.5, 0.12)
 flashLabel.BackgroundTransparency = 1
@@ -93,5 +104,14 @@ hudUpdateRemote.OnClientEvent:Connect(function(payload)
 		local coins = tonumber(payload.coins) or 0
 		statusLabel.Text = "Checkpoint: 0"
 		flash(string.format("You reached Arby's! Wins: %d | Coins: %d", wins, coins))
+	elseif payload.type == "role" then
+		if payload.isRodWave then
+			roleLabel.Text = "Role: Rod Wave (Tag runners)"
+			roleLabel.TextColor3 = Color3.fromRGB(255, 120, 200)
+			flash("You are Rod Wave this round!")
+		else
+			roleLabel.Text = string.format("Role: Runner | Rod Wave: %s", tostring(payload.rodWaveName or "Unknown"))
+			roleLabel.TextColor3 = Color3.fromRGB(255, 215, 120)
+		end
 	end
 end)
